@@ -3,13 +3,21 @@
 import unittest
 
 from taskmanager.model.task import Task
-from taskmanager.services.task_service import complete, pending
+from taskmanager.services.task_service import complete, completed, pending
 
 
 class TaskServiceTests(unittest.TestCase):
     def test_pending(self):
         tasks = [Task(1, "A"), Task(2, "B", True)]
         self.assertEqual([task.id for task in pending(tasks)], [1])
+
+    def test_completed(self):
+        tasks = [Task(1, "A"), Task(2, "B", True)]
+        self.assertEqual([task.id for task in completed(tasks)], [2])
+
+    def test_pending_empty_list(self):
+        self.assertEqual(pending([]), [])
+        self.assertEqual(completed([]), [])
 
     def test_complete(self):
         tasks = [Task(1, "A")]

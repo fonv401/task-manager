@@ -8,6 +8,11 @@ def pending(tasks: list[Task]) -> list[Task]:
     return [task for task in tasks if not task.done]
 
 
+def completed(tasks: list[Task]) -> list[Task]:
+    """Возвращает задачи, которые уже выполнены."""
+    return [task for task in tasks if task.done]
+
+
 def complete(tasks: list[Task], task_id: int) -> bool:
     """Отмечает задачу выполненной.
 
