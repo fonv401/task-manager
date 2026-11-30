@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "Подготовить архитектуру",
+    "done": false
+  },
+  {
+    "id": 2,
+    "title": "Изучить Git",
+    "done": true
+  },
+  {
+    "id": 3,
+    "title": "Оформить README",
+    "done": false
+  }
+]
